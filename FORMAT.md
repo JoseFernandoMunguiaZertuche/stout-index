@@ -387,3 +387,13 @@ zstd -d index.db.zst -o formulas.db
 sqlite3 formulas.db \
   "SELECT f.name, f.version, f.desc FROM formulas_fts JOIN formulas f ON formulas_fts.rowid = f.rowid WHERE formulas_fts MATCH 'json' LIMIT 5;"
 ```
+
+
+## Deprecation and disable details
+
+Formula `flags` and cask top-level objects also carry `deprecated_date`,
+`deprecated_reason`, `deprecated_replacement_formula`,
+`deprecated_replacement_cask` and the matching `disabled_date`,
+`disabled_reason`, `disabled_replacement_formula`,
+`disabled_replacement_cask` fields (`null` when absent). These are stable
+additions to the per-package JSON.

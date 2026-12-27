@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Deprecation and disable reasons/dates/replacements are carried into formula and cask JSON.
 - Pre-computed, zstd-compressed SQLite indexes with FTS5 search for Homebrew formulae, casks, Linux apps (AppImageHub and Flathub) and OSV vulnerabilities, plus per-package JSON files and a root `manifest.json` with counts, checksums and sizes.
 - Ed25519 signatures for the indexes when a signing key is configured.
 - Automatic sync every 4 hours, on changes to the sync scripts, and on manual dispatch.
