@@ -34,7 +34,7 @@ INDEX_SPECS: dict[str, dict[str, Any]] = {
     "vulnerabilities": {
         "dir": "vulnerabilities",
         "main_table": "vulnerabilities",
-        "tables": ("vulnerabilities", "affected_packages", "meta"),
+        "tables": ("vulnerabilities", "affected_packages", "stats", "meta"),
     },
 }
 
@@ -136,6 +136,21 @@ def verify_single_index(
                     errors.append(
                         f"{index_key}: count mismatch (manifest={manifest_count}, {main_table}={actual_count})"
                     )
+                fts_table = f"{main_table}_fts"
+                if fts_table in existing_tables:
+                    try:
+                        conn.execute(
+                            f"INSERT INTO {fts_table}({fts_table}) VALUES('integrity-check')"
+                        )
+                        fts_count = int(
+                            conn.execute(f"SELECT COUNT(*) FROM {fts_table}").fetchone()[0]
+                        )
+                        if fts_count != actual_count:
+                            errors.append(
+                                f"{index_key}: {fts_table} count {fts_count} does not match {main_table} count {actual_count}"
+                            )
+                    except sqlite3.Error as exc:
+                        errors.append(f"{index_key}: {fts_table} integrity check failed: {exc}")
         except sqlite3.Error as exc:
             errors.append(f"{index_key}: SQLite verification failed: {exc}")
             return errors
