@@ -1,0 +1,4 @@
+{
+  "my-formula": {"ecosystem": "PyPI", "package": "my-package"},
+  "another-tool": {"ecosystem": "npm", "package": "another-tool"}
+}

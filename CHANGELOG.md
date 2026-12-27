@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `FORMAT.md`, which documents the SQLite tables, per-package JSON, signatures and the stability guarantees for third-party consumers (#15).
 
 ### Changed
+- sync_vulns.py --mappings validates entries, rejects unknown OSV ecosystems and ships an example file.
 - Vulnerability severity is computed from the CVSS v4 or v3 base score with the standard ratings, so critical issues are now rated `critical` (#8).
 
 ### Fixed

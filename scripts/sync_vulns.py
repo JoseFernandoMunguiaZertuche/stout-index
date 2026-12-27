@@ -103,16 +103,42 @@ DEFAULT_MAPPINGS = {
 }
 
 
+OSV_ECOSYSTEMS = {
+    "Alpine", "Bitnami", "CRAN", "Debian", "GitHub Actions", "Go", "Hackage",
+    "Hex", "Linux", "Maven", "PyPI", "NuGet", "npm", "Pub", "Rocky Linux",
+    "RubyGems", "SwiftURL", "Ubuntu", "Wolfi", "crates.io",
+}
+
+
 def load_mappings(mappings_file: Path | None) -> dict[str, tuple[str, str]]:
-    """Load formula-to-ecosystem mappings."""
+    """Load formula-to-ecosystem mappings.
+
+    Custom entries override DEFAULT_MAPPINGS. Entries lacking a string
+    ``ecosystem`` or ``package`` or naming an unknown OSV ecosystem are
+    skipped with a warning.
+    """
     mappings = DEFAULT_MAPPINGS.copy()
 
     if mappings_file and mappings_file.exists():
         log.info(f"Loading additional mappings from {mappings_file}")
         with open(mappings_file) as f:
             custom = json.load(f)
-            for formula, info in custom.items():
-                mappings[formula] = (info["ecosystem"], info["package"])
+        if not isinstance(custom, dict):
+            log.warning("Mappings file %s must contain a JSON object", mappings_file)
+            return mappings
+        for formula, info in custom.items():
+            if not isinstance(info, dict):
+                log.warning("Skipping mapping for %s: not an object", formula)
+                continue
+            ecosystem = info.get("ecosystem")
+            package = info.get("package")
+            if not isinstance(ecosystem, str) or ecosystem not in OSV_ECOSYSTEMS:
+                log.warning("Skipping mapping for %s: unknown OSV ecosystem %r", formula, ecosystem)
+                continue
+            if not isinstance(package, str) or not package:
+                log.warning("Skipping mapping for %s: missing package", formula)
+                continue
+            mappings[formula] = (ecosystem, package)
 
     return mappings
 

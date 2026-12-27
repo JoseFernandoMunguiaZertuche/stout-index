@@ -23,6 +23,9 @@ uv run python sync.py --output ../            # formulas
 uv run python sync_casks.py --output ../      # casks
 uv run python sync_linux_apps.py --output ../ # AppImage / Flatpak apps
 uv run python sync_vulns.py --output ../      # OSV vulnerabilities
+uv run python sync_vulns.py --mappings scripts/formula_ecosystems.json --output ../
+# The mappings file is a JSON object: {"<formula>": {"ecosystem": "PyPI", "package": "name"}}.
+# Unknown OSV ecosystems or missing keys are skipped with a warning. See scripts/formula_ecosystems.example.json.
 uv run python update_manifest.py --output ../ # manifest.json
 uv run python verify_index.py --output ../    # verify checksums, DB integrity, counts
 uv run pytest                                 # unit tests
